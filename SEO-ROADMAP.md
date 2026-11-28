@@ -1,4 +1,6 @@
-# EasyCalc SEO and quality roadmap (Netherlands)
+# Zelqio SEO and quality roadmap (Netherlands)
+
+Brand note: the public website is now named **Zelqio**. Existing GitHub Pages URLs remain on the `/Easycalc/` path until a safe domain/repository migration is planned.
 
 ## Data availability
 Google Search Console query and page reports were not available through the connected tools during this review. A prior check on 13 September 2026 reported **0 web-search clicks** and that Google was still processing data; it did not provide query terms, impressions, CTR, average position or a current page-level performance report. That is a historical baseline, not a claim about today's metrics. Do not treat the keyword priorities below as measured search volume. Export **Performance → Search results → Queries and Pages** for the last 3 and 12 months, then revise priorities using impressions, clicks, CTR, average position and page-level conversion.
@@ -21,8 +23,8 @@ These are candidate phrases based on the language used by Dutch calculator pages
 
 ## Competitor feature review
 
-- **School grades:** Reken.nu's “Cijfer nodig berekenen” asks for current average, current weighting, target average and next-test weighting, and explains the formula. EasyCalc already supports these inputs; strengthen validation, copy/reset, edge-case handling and examples. Source: https://www.reken.nu/cijfer-nodig-berekenen/
-- **Discounts:** Rekenmaat and Notto show price after discount and amount saved. Rekenmaat also covers reverse-calculating a discount; stacked discounts are useful because percentages apply sequentially to the reduced price. EasyCalc now offers normal discount, reverse price and stacked discount modes. Source: https://rekenmaat.nl/korting-berekenen
+- **School grades:** Reken.nu's “Cijfer nodig berekenen” asks for current average, current weighting, target average and next-test weighting, and explains the formula. Zelqio already supports these inputs; strengthen validation, copy/reset, edge-case handling and examples. Source: https://www.reken.nu/cijfer-nodig-berekenen/
+- **Discounts:** Rekenmaat and Notto show price after discount and amount saved. Rekenmaat also covers reverse-calculating a discount; stacked discounts are useful because percentages apply sequentially to the reduced price. Zelqio now offers normal discount, reverse price and stacked discount modes. Source: https://rekenmaat.nl/korting-berekenen
 - **Salary/hourly pay:** Reken.nu includes gross/net hourly pay, monthly equivalents, tax-credit and holiday-pay options. FNV offers gross-to-net guidance and highlights that payroll tax credit and pension deductions affect actual take-home pay. Start with transparent gross conversions; do not imply an exact net amount without maintained tax data. Sources: https://www.reken.nu/uurloon-berekenen/ and https://www.fnv.nl/werk-inkomen/salaris-loon/hoogte-van-het-loon
 - **BMI:** Voedingscentrum notes BMI alone does not tell the full health story and asks for age and other context. A generic adult-only interpretation would be insufficient for children/teens. Source: https://www.voedingscentrum.nl/bmi.aspx
 
