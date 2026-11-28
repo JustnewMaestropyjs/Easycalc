@@ -1,6 +1,8 @@
-# EasyCalc
+# Zelqio
 
-EasyCalc is a free online calculator website. The Dutch calculator pages currently cover:
+Zelqio is the new public brand for the former EasyCalc project. The GitHub Pages URL and repository path remain unchanged for now to avoid breaking existing links.
+
+Zelqio is a free online calculator website. The Dutch calculator pages currently cover:
 
 - Cijfer berekenen, gewogen gemiddelde and benodigd cijfer
 - Percentage, korting and BTW
