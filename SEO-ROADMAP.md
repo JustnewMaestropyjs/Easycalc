@@ -1,6 +1,6 @@
 # Zelqio SEO and quality roadmap (Netherlands)
 
-Brand note: the public website is now named **Zelqio**. Existing GitHub Pages URLs remain on the `/Easycalc/` path until a safe domain/repository migration is planned.
+Brand note: the public website is now named **Zelqio**. The public site keeps its existing `/Easycalc/` URL path to preserve indexed URLs and incoming links. Canonical tags, internal links and the sitemap all use this same live path.
 
 ## Data availability
 Google Search Console query and page reports were not available through the connected tools during this review. A prior check on 13 September 2026 reported **0 web-search clicks** and that Google was still processing data; it did not provide query terms, impressions, CTR, average position or a current page-level performance report. That is a historical baseline, not a claim about today's metrics. Do not treat the keyword priorities below as measured search volume. Export **Performance → Search results → Queries and Pages** for the last 3 and 12 months, then revise priorities using impressions, clicks, CTR, average position and page-level conversion.
@@ -48,6 +48,9 @@ Official tax references for the 2026 estimate: https://www.belastingdienst.nl/wp
 - [x] Add related-calculator links between the ten pages to strengthen navigation and topical clusters.
 - [x] Add visible focus styling to the new calculator cards and language-aware accessible labels to homepage controls.
 - [ ] Manually verify keyboard tab order, focus after validation errors, screen-reader labels, and status announcements in a browser.
+- [x] Repair the sitemap so all 11 public URLs match their canonical GitHub Pages URLs.
+- [x] Add an automated SEO regression suite for unique titles, descriptions, canonical URLs, H1s, favicon references and sitemap consistency.
+- [x] Apply the same Zelqio logo across the homepage and all ten standalone calculator pages.
 - [ ] Run HTML validation and mobile checks at narrow viewport sizes before merging.
 - [ ] After deploy, inspect Search Console queries and pages; use actual data to reorder this roadmap.
 
