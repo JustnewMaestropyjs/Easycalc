@@ -25,9 +25,9 @@ test('public pages have unique SEO essentials and consistent Zelqio branding', (
 
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
-    const title = html.match(/<title>([^<]+)<\\/title>/i)?.[1];
-    const description = html.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']+)["']/i)?.[1];
-    const canonical = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i)?.[1];
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+    const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i)?.[1];
+    const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
 
     assert.ok(title, page + ': missing title');
     assert.ok(description && description.length >= 70, page + ': missing or too-short meta description');
@@ -36,7 +36,7 @@ test('public pages have unique SEO essentials and consistent Zelqio branding', (
     assert.ok(!canonicalUrls.has(canonical), page + ': duplicate canonical URL');
     assert.ok(html.includes('zelqio-icon.svg'), page + ': missing Zelqio favicon');
     assert.ok(html.includes('Zelqio'), page + ': missing brand name');
-    assert.match(html, /<h1\\b/i, page + ': missing H1');
+    assert.match(html, /<h1\b/i, page + ': missing H1');
 
     titles.add(title);
     canonicalUrls.add(canonical);
@@ -45,10 +45,10 @@ test('public pages have unique SEO essentials and consistent Zelqio branding', (
 
 test('sitemap contains only the canonical public URLs', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const expected = pages.map(page => base + (page === 'index.html' ? '' : page));
 
   assert.deepEqual(urls.sort(), expected.sort());
   assert.ok(!sitemap.includes('/Zelqio/'), 'sitemap must use the live GitHub Pages path');
-  assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /Sitemap:\\s+https:\\/\\/justnewmaestropyjs\\.github\\.io\\/Easycalc\\/sitemap\\.xml/);
+  assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /Sitemap:\s+https:\/\/justnewmaestropyjs\.github\.io\/Easycalc\/sitemap\.xml/);
 });
