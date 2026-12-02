@@ -73,3 +73,13 @@ footer a{color:#a9d8c6}
  footer{background:#0f1d1a;color:#c0d3cc}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Small-screen safeguards for long calculated values and narrow panels. */
+.layout > *, .panel, .field { min-width: 0; }
+.result-main { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .panel { padding: 16px; }
+  .hero h1 { font-size: clamp(2rem, 10vw, 2.7rem); overflow-wrap: anywhere; }
+  .result-main { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+  .actions .btn { flex: 1 1 130px; }
+}
