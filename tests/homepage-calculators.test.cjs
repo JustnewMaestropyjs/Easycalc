@@ -48,7 +48,7 @@ function createHarness(values = {}, options = {}) {
     Math,
     Date: FixedDate,
     console,
-    fetch: async () => { throw new Error('Unexpected network request in unit test'); },
+    fetch: options.fetch || (async () => { throw new Error('Unexpected network request in unit test'); }),
     showToast(message) { toast = message; },
     showResult(resultId, copyId, markup) {
       const result = getElement(resultId);
@@ -113,6 +113,12 @@ test('homepage salary calculator converts hourly pay to week, month and year', (
   assert.match(app.element('salaryResult').innerHTML, /24960\.00/);
 });
 
+test('homepage salary calculator rejects more than 168 hours per week', () => {
+  const app = createHarness({ salaryHourly: '15', salaryHours: '169' });
+  app.run('salaryCalc');
+  assert.match(app.toast, /1–168 hours per week/);
+});
+
 test('homepage age calculator handles a birthday occurring today', () => {
   const app = createHarness({ birthDate: '2000-12-02' });
   app.run('ageCalc');
@@ -157,6 +163,19 @@ test('homepage currency calculator handles same-currency conversion without a ne
   await app.run('currencyCalc');
   assert.match(app.element('currencyResult').innerHTML, /1\.25 EUR = 1\.25 EUR/);
   assert.equal(app.currencyAnimationCalls, 1);
+});
+
+test('homepage currency calculator applies a fetched exchange rate', async () => {
+  const app = createHarness({ currencyAmount: '10', currencyFrom: 'EUR', currencyTo: 'USD' }, {
+    fetch: async url => {
+      assert.match(url, /\\/v2\\/rate\\/EUR\\/USD$/);
+      return { ok: true, json: async () => ({ rate: 1.1 }) };
+    },
+  });
+  await app.run('currencyCalc');
+  assert.match(app.element('currencyResult').innerHTML, /10 EUR =/);
+  assert.match(app.element('currencyResult').innerHTML, /11\\.00 USD/);
+  assert.match(app.element('rateInfo').innerHTML, /1 EUR = 1\\.10 USD/);
 });
 
 test('homepage tip calculator splits the bill and tip evenly', () => {
