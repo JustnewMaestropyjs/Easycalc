@@ -71,7 +71,7 @@ function createCalculator(tool, values = {}, gradeRows = [], fetchImpl = async (
 
 test('currency converter uses a fetched Frankfurter exchange rate', async () => {
   const app = createCalculator('currency', { amount: '100', 'currency-from': 'EUR', 'currency-to': 'USD' }, [], async url => {
-    assert.match(url, /\\/v2\\/rate\\/EUR\\/USD$/);
+    assert.match(url, /\/v2\/rate\/EUR\/USD$/);
     return { ok: true, json: async () => ({ rate: 1.1 }) };
   });
   await app.calculate();
