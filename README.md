@@ -7,6 +7,7 @@ Zelqio is a free online calculator website. The Dutch calculator pages currently
 - Cijfer berekenen, gewogen gemiddelde and benodigd cijfer
 - Percentage, korting and BTW
 - Bruto uurloon and an indicative bruto-netto estimate for tax year 2026
+- Valuta omrekenen with exchange rates from Frankfurter
 - Tijdsduur
 - BMI, with a note that BMI for under-18s needs age and growth context
 
