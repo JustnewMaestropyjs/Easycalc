@@ -17,7 +17,8 @@ const pages = [
   'netto-bruto-indicatie.html',
   'tijd-berekenen.html',
   'bmi-berekenen.html',
-  'valuta-omrekenen.html'
+  'valuta-omrekenen.html',
+  'privacy.html'
 ];
 
 test('public pages have unique SEO essentials and consistent Zelqio branding', () => {
