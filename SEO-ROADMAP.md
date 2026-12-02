@@ -60,6 +60,18 @@ Official tax references for the 2026 estimate: https://www.belastingdienst.nl/wp
 
 A dependency-free Node.js regression suite now runs in GitHub Actions for pushes and pull requests. It exercises percentage modes, discount modes, weighted grades, required grades, overnight time, VAT, hourly wage, BMI validation and the net-pay estimate.
 
+## Monetization readiness
+
+The site currently has no ad scripts or analytics tags. Do not insert placeholder AdSense code or show ad slots before an AdSense account is approved.
+
+- [x] Publish a crawlable privacy policy describing current data handling.
+- [ ] Apply to AdSense using an account held by an eligible adult publisher. Google requires applicants to be at least 18; a parent or guardian may apply with their own Google Account for a site operated by someone under 18, and payments go to that adult.
+- [ ] For personalized ads to visitors in the EEA, use a Google-certified CMP integrated with the IAB Transparency and Consent Framework (TCF). Google's Privacy & messaging tools can provide a certified option for AdSense publishers.
+- [ ] Add the approved publisher ID and responsive ad units only after approval and consent setup.
+- [ ] Update the privacy policy before activating advertising, including the relevant ad cookies, data use, vendors and consent choices.
+
+Official references: https://support.google.com/adsense/answer/14230 and https://support.google.com/adsense/answer/13554116.
+
 ## Simplification opportunities
 
 1. The homepage's inline CSS has accumulated overlapping original and premium theme rules. Move the final design tokens into one canonical block and remove superseded declarations in a separate, visually tested refactor.
