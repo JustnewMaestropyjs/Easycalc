@@ -5404,7 +5404,7 @@ function percentageCalc() {
     ) {
 
         showToast(
-            "Enter a valid hourly wage and 1–168 hours per week."
+            "Enter both values."
         );
 
         return;
@@ -5567,11 +5567,12 @@ function salaryCalc() {
         !Number.isFinite(hourly) ||
         !Number.isFinite(hours) ||
         hourly < 0 ||
-        hours < 0
+        hours <= 0 ||
+        hours > 168
     ) {
 
         showToast(
-            "Enter both values."
+            "Enter a valid hourly wage and 1–168 hours per week."
         );
 
         return;
