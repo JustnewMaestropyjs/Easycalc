@@ -11,7 +11,6 @@ These are candidate phrases based on the language used by Dutch calculator pages
 
 | Priority | Proposed page | Primary intent / focus query | Supporting variants | Why now |
 |---|---|---|---|---|
-| 11 | `valuta-omrekenen.html` | valuta omrekenen | euro naar dollar, wisselkoers berekenen, euro naar Turkse lira | A dedicated landing page now complements the homepage converter and has clear rate-source and fee caveats. |
 | 1 | `cijfer-berekenen.html` | cijfer berekenen | gemiddelde cijfer berekenen, gewogen gemiddelde berekenen, welk cijfer moet ik halen | Existing page already serves the student task and can be improved without a new tool. |
 | 2 | `percentage-berekenen.html` | percentage berekenen | hoeveel procent is, percentage van een getal, procentuele stijging, procentuele daling | Broad everyday use; one page now supports three distinct percentage intents without splitting near-duplicate pages. |
 | 3 | `korting-berekenen.html` | korting berekenen | prijs na korting, hoeveel korting, kortingspercentage berekenen | Competitors often provide reverse calculation and savings amount; include both. |
@@ -22,6 +21,7 @@ These are candidate phrases based on the language used by Dutch calculator pages
 | 8 | `benodigd-cijfer.html` | welk cijfer moet ik halen | benodigd cijfer berekenen, cijfer nodig voor gemiddelde | A distinct task and a known competitor page type; may be a section/anchor on the grade page first. |
 | 9 | `netto-bruto-indicatie.html` | netto-bruto salaris berekenen | netto salaris berekenen 2026, bruto netto indicatie | Live as a clearly limited estimate using official 2026 rates; verify rates annually and avoid promising an exact payslip result. |
 | 10 | `bmi-berekenen.html` | bmi berekenen | BMI calculator | Common need, but health context requires careful interpretation; BMI for minors differs from adult BMI. |
+| 11 | `valuta-omrekenen.html` | valuta omrekenen | euro naar dollar, wisselkoers berekenen, euro naar Turkse lira | A dedicated landing page now complements the homepage converter and has clear rate-source and fee caveats. |
 
 ## Competitor feature review
 
@@ -48,7 +48,7 @@ Official tax references for the 2026 estimate: https://www.belastingdienst.nl/wp
 - [x] Add automated accessibility checks for labeled form controls, named buttons, image alt text, and dynamically labeled grade rows.
 - [ ] Manually verify maximum grade-row limits and keyboard behavior in a browser.
 - [x] Give all eleven standalone calculator pages unique titles/descriptions/canonicals, one H1, and a link back to the homepage.
-- [x] Add related-calculator links between the ten pages to strengthen navigation and topical clusters.
+- [x] Add related-calculator links across standalone pages and link the currency converter landing page from the homepage.
 - [x] Add visible focus styling to the new calculator cards and language-aware accessible labels to homepage controls.
 - [x] Publish a crawlable privacy policy describing browser storage, the exchange-rate API, hosting and the current advertising/analytics status.
 - [ ] Manually verify keyboard tab order, focus after validation errors, screen-reader labels, and status announcements in a browser.
