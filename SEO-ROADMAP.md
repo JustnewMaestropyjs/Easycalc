@@ -50,6 +50,7 @@ Official tax references for the 2026 estimate: https://www.belastingdienst.nl/wp
 - [x] Give all eleven standalone calculator pages unique titles/descriptions/canonicals, one H1, and a link back to the homepage.
 - [x] Add related-calculator links between the ten pages to strengthen navigation and topical clusters.
 - [x] Add visible focus styling to the new calculator cards and language-aware accessible labels to homepage controls.
+- [x] Publish a crawlable privacy policy describing browser storage, the exchange-rate API, hosting and the current advertising/analytics status.
 - [ ] Manually verify keyboard tab order, focus after validation errors, screen-reader labels, and status announcements in a browser.
 - [x] Repair the sitemap so all 11 public URLs match their canonical GitHub Pages URLs.
 - [x] Add an automated SEO regression suite for unique titles, descriptions, canonical URLs, H1s, favicon references and sitemap consistency.
