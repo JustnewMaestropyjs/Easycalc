@@ -7,11 +7,11 @@ Google Search Console query and page reports were not available through the conn
 
 ## Initial Dutch query clusters and page intent
 
-| 11 | `valuta-omrekenen.html` | valuta omrekenen | euro naar dollar, wisselkoers berekenen, euro naar Turkse lira | A dedicated landing page now complements the homepage converter and has clear rate-source and fee caveats. |
 These are candidate phrases based on the language used by Dutch calculator pages and competitor titles, not volume estimates.
 
 | Priority | Proposed page | Primary intent / focus query | Supporting variants | Why now |
 |---|---|---|---|---|
+| 11 | `valuta-omrekenen.html` | valuta omrekenen | euro naar dollar, wisselkoers berekenen, euro naar Turkse lira | A dedicated landing page now complements the homepage converter and has clear rate-source and fee caveats. |
 | 1 | `cijfer-berekenen.html` | cijfer berekenen | gemiddelde cijfer berekenen, gewogen gemiddelde berekenen, welk cijfer moet ik halen | Existing page already serves the student task and can be improved without a new tool. |
 | 2 | `percentage-berekenen.html` | percentage berekenen | hoeveel procent is, percentage van een getal, procentuele stijging, procentuele daling | Broad everyday use; one page now supports three distinct percentage intents without splitting near-duplicate pages. |
 | 3 | `korting-berekenen.html` | korting berekenen | prijs na korting, hoeveel korting, kortingspercentage berekenen | Competitors often provide reverse calculation and savings amount; include both. |
@@ -45,14 +45,15 @@ Official tax references for the 2026 estimate: https://www.belastingdienst.nl/wp
 - [x] Automated tests cover inclusive/exclusive VAT, invalid stacked discounts, oversized breaks, and empty salary.
 - [x] Automated regression checks verify unique page titles, descriptions, canonical URLs, Dutch document language and one H1 per public page.
 - [x] Homepage contact and privacy text provide a public feedback route and identify the Frankfurter currency-rate API.
+- [x] Add automated accessibility checks for labeled form controls, named buttons, image alt text, and dynamically labeled grade rows.
 - [ ] Manually verify maximum grade-row limits and keyboard behavior in a browser.
-- [x] Give all ten standalone calculator pages unique titles/descriptions/canonicals, one H1, and a link back to the homepage.
+- [x] Give all eleven standalone calculator pages unique titles/descriptions/canonicals, one H1, and a link back to the homepage.
 - [x] Add related-calculator links between the ten pages to strengthen navigation and topical clusters.
 - [x] Add visible focus styling to the new calculator cards and language-aware accessible labels to homepage controls.
 - [ ] Manually verify keyboard tab order, focus after validation errors, screen-reader labels, and status announcements in a browser.
 - [x] Repair the sitemap so all 11 public URLs match their canonical GitHub Pages URLs.
 - [x] Add an automated SEO regression suite for unique titles, descriptions, canonical URLs, H1s, favicon references and sitemap consistency.
-- [x] Apply the same Zelqio logo across the homepage and all ten standalone calculator pages.
+- [x] Apply the same Zelqio logo across the homepage and all eleven standalone calculator pages.
 - [ ] Run HTML validation and mobile checks at narrow viewport sizes before merging.
 - [ ] After deploy, inspect Search Console queries and pages; use actual data to reorder this roadmap.
 
