@@ -14,6 +14,7 @@ function extractFunction(source, name) {
   const marker = 'function ' + name + '(';
   const start = source.indexOf(marker);
   assert.notEqual(start, -1, 'Missing homepage calculator function: ' + name);
+  const functionStart = source.slice(Math.max(0, start - 6), start) === 'async ' ? start - 6 : start;
   const open = source.indexOf('{', start);
   let depth = 0;
   let quote = null;
@@ -46,7 +47,7 @@ function extractFunction(source, name) {
     if (char === '{') depth++;
     if (char === '}') {
       depth--;
-      if (depth === 0) return source.slice(start, i + 1);
+      if (depth === 0) return source.slice(functionStart, i + 1);
     }
   }
   throw new Error('Could not extract function ' + name);
