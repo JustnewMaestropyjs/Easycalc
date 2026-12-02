@@ -303,7 +303,7 @@ const calculatorPages = [
   'index.html', 'cijfer-berekenen.html', 'percentage-berekenen.html',
   'korting-berekenen.html', 'btw-berekenen.html', 'gewogen-gemiddelde.html',
   'benodigd-cijfer.html', 'uurloon-berekenen.html', 'netto-bruto-indicatie.html',
-  'tijd-berekenen.html', 'bmi-berekenen.html', 'valuta-omrekenen.html',
+  'tijd-berekenen.html', 'bmi-berekenen.html', 'valuta-omrekenen.html', 'privacy.html',
 ];
 
 test('all site pages have unique HTML ids and all local file links resolve', () => {
@@ -340,7 +340,7 @@ test('grade calculator has visible input text, soft input surfaces and a three-c
 });
 
 test('all standalone calculator pages load the shared calculator stylesheet and script', () => {
-  for (const file of calculatorPages.filter(file => file !== 'index.html' && file !== 'cijfer-berekenen.html')) {
+  for (const file of calculatorPages.filter(file => !['index.html', 'cijfer-berekenen.html', 'privacy.html'].includes(file))) {
     const html = fs.readFileSync(path.join(siteRoot, file), 'utf8');
     assert.match(html, /href="\.\/calculator-tools\.css"/, file + ' is missing shared CSS');
     assert.match(html, /src="\.\/calculator-tools\.js"/, file + ' is missing calculator JS');
