@@ -11,6 +11,8 @@ Zelqio is a free online calculator website. The Dutch calculator pages currently
 - Tijdsduur
 - BMI, with a note that BMI for under-18s needs age and growth context
 
+A standalone [privacy policy](./privacy.html) explains local browser storage, the exchange-rate request, hosting and the site's current no-ads/no-analytics status.
+
 ## Development notes
 
 The calculator landing pages share `calculator-tools.css` and `calculator-tools.js`. Each public calculator page should have a unique Dutch title, meta description, canonical URL, accessible labels, validation, a reset action, a copy-result action, an example and a link back to the homepage.
