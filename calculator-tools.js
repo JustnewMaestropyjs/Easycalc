@@ -2,6 +2,7 @@
   const $ = id => document.getElementById(id);
   const tool = document.body.dataset.tool;
   let lastCopy = '';
+  let currencyRequestId = 0;
   const number = value => {
     let s = String(value ?? '').trim().replace(/\s/g, '');
     if (!s) return NaN;
@@ -49,9 +50,48 @@
           : 'Vul een getal en het percentage in dat je wilt berekenen.';
     }
   }
-  function calculate() {
+  async function calculate() {
     $('error').textContent = '';
     $('copy-status').textContent = '';
+    if (tool === 'currency') {
+      const requestId = ++currencyRequestId;
+      const amountField = $('amount');
+      const amount = number(amountField.value);
+      const from = $('currency-from').value;
+      const to = $('currency-to').value;
+      if (amountField.value.trim() === '' || !Number.isFinite(amount) || amount < 0 || amount > 1e15) {
+        fail('Vul een geldig bedrag in tussen 0 en 1.000.000.000.000.000.');
+        amountField.focus();
+        return;
+      }
+      $('result-label').textContent = 'Valuta omrekenen';
+      $('result-main').textContent = 'Wisselkoers ophalen…';
+      $('result-detail').textContent = '';
+      try {
+        let rate = 1;
+        if (from !== to) {
+          const response = await fetch('https://api.frankfurter.dev/v2/rate/' + encodeURIComponent(from) + '/' + encodeURIComponent(to), {
+            method: 'GET',
+            headers: { Accept: 'application/json' }
+          });
+          if (!response.ok) throw new Error('Exchange-rate request failed');
+          const data = await response.json();
+          rate = Number(data.rate);
+        }
+        if (requestId !== currencyRequestId) return;
+        const converted = amount * rate;
+        if (!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(converted)) throw new Error('Invalid exchange-rate data');
+        const formatted = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: to, maximumFractionDigits: 4 }).format(converted);
+        $('result-label').textContent = fmt(amount) + ' ' + from + ' omgerekend naar ' + to;
+        $('result-main').textContent = formatted;
+        $('result-detail').textContent = from === to ? 'De gekozen valuta is hetzelfde. Er is geen wisselkoers nodig.' : 'Wisselkoers: 1 ' + from + ' = ' + fmt(rate) + ' ' + to + '. Koers opgehaald via Frankfurter.';
+        lastCopy = fmt(amount) + ' ' + from + ' = ' + formatted + (from === to ? '' : '\\nWisselkoers: 1 ' + from + ' = ' + fmt(rate) + ' ' + to);
+      } catch (error) {
+        if (requestId !== currencyRequestId) return;
+        fail('De actuele wisselkoers kon niet worden opgehaald. Controleer je internetverbinding en probeer het opnieuw.');
+      }
+      return;
+    }
     if (tool === 'net') {
       const salary = number($('salary').value);
       if ($('salary').value.trim() === '' || !Number.isFinite(salary) || salary < 0 || salary > 1000000) {
