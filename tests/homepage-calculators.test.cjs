@@ -168,14 +168,14 @@ test('homepage currency calculator handles same-currency conversion without a ne
 test('homepage currency calculator applies a fetched exchange rate', async () => {
   const app = createHarness({ currencyAmount: '10', currencyFrom: 'EUR', currencyTo: 'USD' }, {
     fetch: async url => {
-      assert.match(url, /\\/v2\\/rate\\/EUR\\/USD$/);
+      assert.match(url, /\/v2\/rate\/EUR\/USD$/);
       return { ok: true, json: async () => ({ rate: 1.1 }) };
     },
   });
   await app.run('currencyCalc');
   assert.match(app.element('currencyResult').innerHTML, /10 EUR =/);
-  assert.match(app.element('currencyResult').innerHTML, /11\\.00 USD/);
-  assert.match(app.element('rateInfo').innerHTML, /1 EUR = 1\\.10 USD/);
+  assert.match(app.element('currencyResult').innerHTML, /11\.00 USD/);
+  assert.match(app.element('rateInfo').innerHTML, /1 EUR = 1\.10 USD/);
 });
 
 test('homepage tip calculator splits the bill and tip evenly', () => {
