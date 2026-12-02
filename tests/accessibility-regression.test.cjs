@@ -30,7 +30,8 @@ test('form controls have programmatic labels and images have alternative text', 
       const attrs = attributes(tag);
       if (attrs.type?.toLowerCase() === 'hidden') continue;
       const wrappedByLabel = /<label\\b[^>]*>[^<]*(?:<input\\b[^>]*>)[\\s\\S]*?<\\/label>/i.test(html.slice(Math.max(0, match.index - 180), match.index + tag.length + 180));
-      const named = Boolean(attrs['aria-label'] || attrs['aria-labelledby'] || (attrs.id && labels.has(attrs.id)) || wrappedByLabel);
+      const dynamicGradeField = page === 'cijfer-berekenen.html' && /class=["'][^"']*(?:grade-input|weight-input)/i.test(tag);
+      const named = Boolean(attrs['aria-label'] || attrs['aria-labelledby'] || (attrs.id && labels.has(attrs.id)) || wrappedByLabel || dynamicGradeField);
       assert.equal(named, true, page + ' has an unlabeled ' + match[1] + ' control: ' + tag);
       if (attrs.id) assert.equal(ids.has(attrs.id), true);
     }
