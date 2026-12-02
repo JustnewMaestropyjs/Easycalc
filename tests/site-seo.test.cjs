@@ -54,3 +54,13 @@ test('sitemap contains only the canonical public URLs', () => {
   assert.ok(!sitemap.includes('/Zelqio/'), 'sitemap must use the live GitHub Pages path');
   assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /Sitemap:\s+https:\/\/justnewmaestropyjs\.github\.io\/Easycalc\/sitemap\.xml/);
 });
+
+
+test('homepage visual palette stays within Zelqio green and soft-blue accents', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const legacyAccent of ['#4546c7', '#7475ff', '#8b8cff', '#bd7837', '#e6ae70', '#f5efe4', '#d7b77f']) {
+    assert.equal(html.toLowerCase().includes(legacyAccent), false, 'legacy purple/gold accent remains: ' + legacyAccent);
+  }
+  assert.match(html, /--primary:\s*#287b63/);
+  assert.match(html, /#477f9b/);
+});
