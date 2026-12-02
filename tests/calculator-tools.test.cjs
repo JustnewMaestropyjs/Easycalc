@@ -83,7 +83,7 @@ test('currency converter handles identical currencies without a network call', a
   const app = createCalculator('currency', { amount: '12,50', 'currency-from': 'EUR', 'currency-to': 'EUR' });
   await app.calculate();
   assert.match(app.element('result-main').textContent, /12,50/);
-  assert.match(app.element('result-detail').textContent, /dezelfde/);
+  assert.match(app.element('result-detail').textContent, /hetzelfde/);
 });
 test('percentage of a number: 15% of 200 is 30', () => {
   const app = createCalculator('percentage', { 'percentage-mode': 'of', amount: '200', rate: '15' });
