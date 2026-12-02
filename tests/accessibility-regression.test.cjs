@@ -13,7 +13,7 @@ const pages = [
 
 function attributes(tag) {
   const result = {};
-  for (const match of tag.matchAll(/([\\w-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/g)) {
+  for (const match of tag.matchAll(/([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
     result[match[1].toLowerCase()] = match[2] ?? match[3] ?? '';
   }
   return result;
@@ -22,26 +22,26 @@ function attributes(tag) {
 test('form controls have programmatic labels and images have alternative text', () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
-    const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map(match => match[1]));
-    const labels = new Set([...html.matchAll(/<label\\b[^>]*\\bfor=["']([^"']+)["']/gi)].map(match => match[1]));
+    const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]));
+    const labels = new Set([...html.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map(match => match[1]));
 
-    for (const match of html.matchAll(/<(input|select|textarea)\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<(input|select|textarea)\b[^>]*>/gi)) {
       const tag = match[0];
       const attrs = attributes(tag);
       if (attrs.type?.toLowerCase() === 'hidden') continue;
-      const wrappedByLabel = /<label\\b[^>]*>[^<]*(?:<input\\b[^>]*>)[\\s\\S]*?<\\/label>/i.test(html.slice(Math.max(0, match.index - 180), match.index + tag.length + 180));
+      const wrappedByLabel = /<label\b[^>]*>[^<]*(?:<input\b[^>]*>)[\s\S]*?<\/label>/i.test(html.slice(Math.max(0, match.index - 180), match.index + tag.length + 180));
       const dynamicGradeField = page === 'cijfer-berekenen.html' && /class=["'][^"']*(?:grade-input|weight-input)/i.test(tag);
       const named = Boolean(attrs['aria-label'] || attrs['aria-labelledby'] || (attrs.id && labels.has(attrs.id)) || wrappedByLabel || dynamicGradeField);
       assert.equal(named, true, page + ' has an unlabeled ' + match[1] + ' control: ' + tag);
       if (attrs.id) assert.equal(ids.has(attrs.id), true);
     }
 
-    for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
       const attrs = attributes(match[0]);
       assert.ok(Object.hasOwn(attrs, 'alt'), page + ' has an image without alt text: ' + match[0]);
     }
 
-    for (const match of html.matchAll(/<button\\b[^>]*>([\\s\\S]*?)<\\/button>/gi)) {
+    for (const match of html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
       const attrs = attributes(match[0].slice(0, match[0].indexOf('>') + 1));
       const label = match[1].replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
       assert.ok(label || attrs['aria-label'] || attrs['aria-labelledby'], page + ' has a button without an accessible name');
