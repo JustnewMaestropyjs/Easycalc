@@ -27,7 +27,7 @@ test('public pages have unique SEO essentials and consistent Zelqio branding', (
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
-    const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i)?.[1];
+    const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"]+)["']/i)?.[1];
     const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
 
     assert.ok(title, page + ': missing title');
