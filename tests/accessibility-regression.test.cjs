@@ -8,7 +8,7 @@ const pages = [
   'index.html', 'cijfer-berekenen.html', 'percentage-berekenen.html',
   'korting-berekenen.html', 'btw-berekenen.html', 'gewogen-gemiddelde.html',
   'benodigd-cijfer.html', 'uurloon-berekenen.html', 'netto-bruto-indicatie.html',
-  'tijd-berekenen.html', 'bmi-berekenen.html',
+  'tijd-berekenen.html', 'bmi-berekenen.html', 'valuta-omrekenen.html',
 ];
 
 function attributes(tag) {
