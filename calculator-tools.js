@@ -85,7 +85,7 @@
         $('result-label').textContent = fmt(amount) + ' ' + from + ' omgerekend naar ' + to;
         $('result-main').textContent = formatted;
         $('result-detail').textContent = from === to ? 'De gekozen valuta is hetzelfde. Er is geen wisselkoers nodig.' : 'Wisselkoers: 1 ' + from + ' = ' + fmt(rate) + ' ' + to + '. Koers opgehaald via Frankfurter.';
-        lastCopy = fmt(amount) + ' ' + from + ' = ' + formatted + (from === to ? '' : '\\nWisselkoers: 1 ' + from + ' = ' + fmt(rate) + ' ' + to);
+        lastCopy = fmt(amount) + ' ' + from + ' = ' + formatted + (from === to ? '' : '\nWisselkoers: 1 ' + from + ' = ' + fmt(rate) + ' ' + to);
       } catch (error) {
         if (requestId !== currencyRequestId) return;
         fail('De actuele wisselkoers kon niet worden opgehaald. Controleer je internetverbinding en probeer het opnieuw.');
