@@ -2681,6 +2681,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 body.dark .card:nth-child(4n+3) .card-icon { background:rgba(127,146,190,.15); color:#b2c0e2; }
 .featured-label { color:#3f7890; background:#eaf3f7; border-color:#d8e8ef; }
 body.dark .featured-label { color:#a6ccdc; background:rgba(112,164,190,.13); border-color:rgba(112,164,190,.2); }
+
+/* Narrow-phone layout guard: keep the brand and controls inside 320px screens. */
+@media (max-width: 420px) {
+    .navbar { gap: 10px; padding-inline: 12px; }
+    .brand-logo { width: clamp(108px, 36vw, 128px); max-width: 100%; }
+    .nav-actions { flex: 0 0 auto; gap: 6px; }
+    .language-select { width: min(105px, 34vw); max-width: 105px; padding: 8px 7px; font-size: 12px; }
+    .icon-button { width: 40px; min-width: 40px; }
+}
+@media (max-width: 350px) {
+    .brand-logo { width: 104px; }
+    .language-select { width: 96px; }
+    .navbar { padding-inline: 10px; }
+}
+
 </style>
 </head>
 
@@ -5488,7 +5503,8 @@ function vatCalc() {
         !Number.isFinite(price) ||
         !Number.isFinite(vat) ||
         price < 0 ||
-        vat < 0
+        vat < 0 ||
+        vat > 100
     ) {
 
         showToast(
