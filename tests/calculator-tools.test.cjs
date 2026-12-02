@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'calculator-tools.js'), 'utf8');
 
-function createCalculator(tool, values = {}, gradeRows = []) {
+function createCalculator(tool, values = {}, gradeRows = [], fetchImpl = async () => { throw new Error('Unexpected network request'); }) {
   const elements = new Map();
   const make = id => {
     if (!elements.has(id)) {
@@ -59,16 +59,32 @@ function createCalculator(tool, values = {}, gradeRows = []) {
   };
 
   const navigator = { clipboard: { writeText: async () => {} } };
-  vm.runInNewContext(source, { document, navigator, Intl, Number, String, Math, Array, Object, JSON, console });
+  vm.runInNewContext(source, { document, navigator, Intl, Number, String, Math, Array, Object, JSON, console, fetch: fetchImpl, encodeURIComponent });
   return {
     element: make,
     sub,
-    calculate() { make('calculate').listeners.click(); },
+    calculate() { return make('calculate').listeners.click(); },
     input() { form.listeners.input?.(); },
     changeMode() { make(tool === 'discount' ? 'discount-mode' : 'percentage-mode').listeners.change?.(); },
   };
 }
 
+test('currency converter uses a fetched Frankfurter exchange rate', async () => {
+  const app = createCalculator('currency', { amount: '100', 'currency-from': 'EUR', 'currency-to': 'USD' }, [], async url => {
+    assert.match(url, /\\/v2\\/rate\\/EUR\\/USD$/);
+    return { ok: true, json: async () => ({ rate: 1.1 }) };
+  });
+  await app.calculate();
+  assert.match(app.element('result-main').textContent, /110/);
+  assert.match(app.element('result-detail').textContent, /1 EUR = 1,1 USD/);
+});
+
+test('currency converter handles identical currencies without a network call', async () => {
+  const app = createCalculator('currency', { amount: '12,50', 'currency-from': 'EUR', 'currency-to': 'EUR' });
+  await app.calculate();
+  assert.match(app.element('result-main').textContent, /12,50/);
+  assert.match(app.element('result-detail').textContent, /dezelfde/);
+});
 test('percentage of a number: 15% of 200 is 30', () => {
   const app = createCalculator('percentage', { 'percentage-mode': 'of', amount: '200', rate: '15' });
   app.calculate();
@@ -287,7 +303,7 @@ const calculatorPages = [
   'index.html', 'cijfer-berekenen.html', 'percentage-berekenen.html',
   'korting-berekenen.html', 'btw-berekenen.html', 'gewogen-gemiddelde.html',
   'benodigd-cijfer.html', 'uurloon-berekenen.html', 'netto-bruto-indicatie.html',
-  'tijd-berekenen.html', 'bmi-berekenen.html',
+  'tijd-berekenen.html', 'bmi-berekenen.html', 'valuta-omrekenen.html',
 ];
 
 test('all site pages have unique HTML ids and all local file links resolve', () => {
@@ -357,6 +373,7 @@ test('every calculator page includes the controls required by its calculator log
     'netto-bruto-indicatie.html': ['tool-form','salary','credits','holiday','calculate','reset','copy','copy-status','error','result-label','result-main','result-detail'],
     'tijd-berekenen.html': ['tool-form','start','end','pause','calculate','reset','copy','copy-status','error','result-label','result-main','result-detail'],
     'bmi-berekenen.html': ['tool-form','height','weight','calculate','reset','copy','copy-status','error','result-label','result-main','result-detail'],
+    'valuta-omrekenen.html': ['tool-form','amount','currency-from','currency-to','calculate','reset','copy','copy-status','error','result-label','result-main','result-detail'],
   };
   for (const [file, expected] of Object.entries(required)) {
     const html = fs.readFileSync(path.join(siteRoot, file), 'utf8');
