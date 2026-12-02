@@ -11,48 +11,11 @@ const inlineScript = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .at(-1);
 
 function extractFunction(source, name) {
-  const marker = 'function ' + name + '(';
-  const start = source.indexOf(marker);
-  assert.notEqual(start, -1, 'Missing homepage calculator function: ' + name);
-  const functionStart = source.slice(Math.max(0, start - 6), start) === 'async ' ? start - 6 : start;
-  const open = source.indexOf('{', start);
-  let depth = 0;
-  let quote = null;
-  let escaped = false;
-  let lineComment = false;
-  let blockComment = false;
-
-  for (let i = open; i < source.length; i++) {
-    const char = source[i];
-    const next = source[i + 1];
-
-    if (lineComment) {
-      if (char === '\n') lineComment = false;
-      continue;
-    }
-    if (blockComment) {
-      if (char === '*' && next === '/') { blockComment = false; i++; }
-      continue;
-    }
-    if (quote) {
-      if (escaped) { escaped = false; continue; }
-      if (char === '\\') { escaped = true; continue; }
-      if (char.charCodeAt(0) === 96 && quote.charCodeAt(0) === 96) { quote = null; continue; }
-      if (char === quote) quote = null;
-      continue;
-    }
-    if (char === '/' && next === '/') { lineComment = true; i++; continue; }
-    if (char === '/' && next === '*') { blockComment = true; i++; continue; }
-    if (char === '"' || char === "'" || char.charCodeAt(0) === 96) { quote = char; continue; }
-    if (char === '{') depth++;
-    if (char === '}') {
-      depth--;
-      if (depth === 0) return source.slice(functionStart, i + 1);
-    }
-  }
-  throw new Error('Could not extract function ' + name);
+  const pattern = new RegExp('(?:async\\s+)?function\\s+' + name + '\\([^)]*\\)\\s*\\{[\\s\\S]*?^\\}', 'm');
+  const match = source.match(pattern);
+  assert.ok(match, 'Missing homepage calculator function: ' + name);
+  return match[0];
 }
-
 function createHarness(values = {}, options = {}) {
   const elements = new Map();
   const getElement = id => {
